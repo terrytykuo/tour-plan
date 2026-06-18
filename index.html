@@ -74,11 +74,13 @@
     border-radius:12px;padding:15px 20px;margin-bottom:13px;
   }
   .day.hu{border-left-color:var(--paprika);}
+  .day.dk{border-left-color:var(--sea);}
   .day .num{
     display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--fjord);
     border-radius:6px;padding:2px 9px;margin-right:8px;vertical-align:middle;
   }
   .day.hu .num{background:var(--paprika);}
+  .day.dk .num{background:var(--sea);}
   .day h3{display:inline;font-size:16px;margin:0;vertical-align:middle;}
   .day .body{margin-top:8px;font-size:14.5px;}
   .day .tag{
@@ -113,7 +115,7 @@
 <body>
 <header>
   <h1>爸媽的挪威行程</h1>
-  <p>以挪威峽灣為主 · 丹麥彈性安排 · 可選加匈牙利</p>
+  <p>以挪威峽灣為主 · 丹麥 5 天慢步調 · 可選加匈牙利</p>
   <p style="font-size:13px;opacity:.8;">慢步調 · 自然風景優先</p>
 </header>
 
@@ -128,24 +130,24 @@
   <div class="tabs">
     <div class="tab active" data-plan="a" onclick="show('a')">
       方案 A　挪威為主
-      <span class="sub">挪威 + 丹麥 · 約 11 天</span>
+      <span class="sub">挪威 + 丹麥 · 約 13 天</span>
     </div>
     <div class="tab" data-plan="b" onclick="show('b')">
       方案 B　加匈牙利
-      <span class="sub">挪威 + 匈牙利 + 丹麥 · 約 15 天</span>
+      <span class="sub">挪威 + 匈牙利 + 丹麥 · 約 17 天</span>
     </div>
   </div>
 
   <!-- ================= PLAN A ================= -->
   <div class="plan active" id="plan-a">
     <div class="plan-head">
-      <h2>方案 A：挪威為主（約 11 天）</h2>
-      <div class="meta">核心是挪威峽灣，路線卑爾根 → 弗洛姆 → 奧斯陸。丹麥另外彈性安排幾天，放行程前或後都可以。</div>
+      <h2>方案 A：挪威為主（約 13 天）</h2>
+      <div class="meta">核心是挪威峽灣，路線卑爾根 → 弗洛姆 → 奧斯陸，最後到丹麥哥本哈根放慢 5 天收尾。</div>
       <div class="chips">
         <span class="chip">卑爾根 2 晚</span>
         <span class="chip">弗洛姆峽灣 2 晚</span>
         <span class="chip">奧斯陸 2 晚</span>
-        <span class="chip d">丹麥 約 3 晚（彈性）</span>
+        <span class="chip d">哥本哈根 5 晚</span>
       </div>
     </div>
 
@@ -185,13 +187,41 @@
       <span class="tag">🖼 <b>步調</b> 平緩、景點集中</span>
     </div>
 
-    <div class="leg" style="color:var(--sea)"><span class="dot" style="background:var(--sea)"></span><span class="flag">🇩🇰</span>丹麥（彈性安排）</div>
+    <div class="leg" style="color:var(--sea)"><span class="dot" style="background:var(--sea)"></span><span class="flag">🇩🇰</span>丹麥｜哥本哈根（慢步調 5 天）</div>
+
+    <div class="day dk">
+      <span class="num">Day 7</span><h3>奧斯陸 → 哥本哈根</h3>
+      <div class="body">上午從奧斯陸飛哥本哈根（約 1 小時，也可改搭過夜郵輪）。下午到新港（Nyhavn）彩色屋運河邊散步，找間咖啡館坐著看船。輕鬆收心。</div>
+      <span class="tag">✈ <b>交通</b> OSL→CPH 約 1 小時</span>
+      <span class="tag">🏨 <b>住宿</b> 哥本哈根 5 晚（同一間，免搬行李）</span>
+    </div>
+    <div class="day dk">
+      <span class="num">Day 8</span><h3>市中心慢逛</h3>
+      <div class="body">市政廳廣場、Strøget 步行街、圓塔（Rundetårn，內部是平緩螺旋坡道、不用爬樓梯）。走累就在國王新廣場歇腳。景點集中、全程平地。</div>
+      <span class="tag">🚶 <b>步調</b> 市區步行、距離短</span>
+    </div>
+    <div class="day dk">
+      <span class="num">Day 9</span><h3>皇室與海濱</h3>
+      <div class="body">阿馬林堡宮看衛兵交接、腓特烈教堂（大理石教堂），沿海濱步道散步到小美人魚像。下午到玫瑰宮（Rosenborg）與國王花園賞景。都是平地。</div>
+      <span class="tag">👑 <b>輕鬆</b> 海邊平路、隨時可坐下</span>
+    </div>
+    <div class="day dk">
+      <span class="num">Day 10</span><h3>近郊一日（彈性）</h3>
+      <div class="body">搭火車北上約 45 分鐘：選赫爾辛格的克倫堡（哈姆雷特城堡、臨海），或路易斯安那現代美術館（海景＋雕塑庭園，步調最悠閒）。累的話留市區再泡咖啡。</div>
+      <span class="tag">🚆 <b>交通</b> 區間火車，車程短</span>
+      <span class="tag">🛟 <b>彈性</b> 累就留市區</span>
+    </div>
+    <div class="day dk">
+      <span class="num">Day 11</span><h3>趣伏里 + 採買 → 準備回程</h3>
+      <div class="body">在趣伏里樂園（Tivoli）悠閒走逛花園，或回步行街採買伴手禮、整理行李。隔天從哥本哈根經阿姆斯特丹轉機回台北。</div>
+      <span class="tag">🎡 <b>放鬆</b> Tivoli 不趕點</span>
+      <span class="tag">✈ <b>回程</b> CPH→AMS→TPE</span>
+    </div>
+
     <div class="flex-block">
-      <b>丹麥約 3 天，行程先保留彈性。</b>可放在挪威之後（奧斯陸 → 哥本哈根，飛行約 1 小時或搭過夜郵輪），
-      也可放在最開始（台北 → 阿姆斯特丹 → 哥本哈根，再轉飛卑爾根）。確定要排再補上每日內容。
-      最後從哥本哈根（或奧斯陸）經阿姆斯特丹轉機回台北。
+      <b>順序也可對調：</b>若想先玩丹麥，可台北 → 阿姆斯特丹 → 哥本哈根先停 5 天，再轉飛卑爾根開始挪威段。
       <div style="margin-top:8px;">
-        <span class="day-tag" style="font-size:12px;background:#fff;color:var(--sea);padding:3px 10px;border-radius:5px;">總天數約 11 天（含丹麥 3 天）</span>
+        <span class="day-tag" style="font-size:12px;background:#fff;color:var(--sea);padding:3px 10px;border-radius:5px;">總天數約 13 天（挪威 6 天 + 丹麥 5 天 + 頭尾飛行）</span>
       </div>
     </div>
 
@@ -201,10 +231,10 @@
         <tr><th>項目</th><th class="r">金額（新台幣）</th><th>備註</th></tr>
         <tr><td>國際機票 2 人（去程全額 + 回程85折）</td><td class="r">NT$97,000–175,000</td><td>經濟選位 ~ 豪經，分開訂</td></tr>
         <tr><td>區內機票（如 OSL↔CPH，2 人）</td><td class="r">NT$6,000–12,000</td><td>越早訂越便宜</td></tr>
-        <tr><td>住宿 約 9 晚（四星，2 人）</td><td class="r">NT$63,000–100,000</td><td>9 月肩季價</td></tr>
+        <tr><td>住宿 約 11 晚（四星，2 人）</td><td class="r">NT$77,000–122,000</td><td>含哥本哈根 5 晚</td></tr>
         <tr><td>挪威縮影火車 + 遊船（2 人）</td><td class="r">NT$13,000–18,000</td><td>含景觀火車段</td></tr>
-        <tr><td>餐飲、門票、包車、雜支</td><td class="r">NT$55,000–85,000</td><td>北歐物價偏高</td></tr>
-        <tr class="total"><td>合計（兩人）</td><td class="r">約 NT$21–37 萬</td><td>視艙等與住宿等級</td></tr>
+        <tr><td>餐飲、門票、包車、雜支</td><td class="r">NT$65,000–100,000</td><td>北歐物價偏高</td></tr>
+        <tr class="total"><td>合計（兩人）</td><td class="r">約 NT$24–42 萬</td><td>視艙等與住宿等級</td></tr>
       </table>
     </div>
   </div>
@@ -212,14 +242,14 @@
   <!-- ================= PLAN B ================= -->
   <div class="plan" id="plan-b">
     <div class="plan-head">
-      <h2>方案 B：挪威 + 匈牙利（約 15 天）</h2>
-      <div class="meta">挪威為主，玩完後從奧斯陸直飛布達佩斯加溫泉與多瑙河，丹麥同樣彈性安排。</div>
+      <h2>方案 B：挪威 + 匈牙利（約 17 天）</h2>
+      <div class="meta">挪威為主，玩完後從奧斯陸直飛布達佩斯加溫泉與多瑙河，最後到丹麥哥本哈根放慢 5 天收尾。</div>
       <div class="chips">
         <span class="chip">卑爾根 2 晚</span>
         <span class="chip">弗洛姆 2 晚</span>
         <span class="chip">奧斯陸 2 晚</span>
         <span class="chip h">布達佩斯 5 晚</span>
-        <span class="chip d">丹麥 約 3 晚（彈性）</span>
+        <span class="chip d">哥本哈根 5 晚</span>
       </div>
     </div>
 
@@ -259,12 +289,41 @@
       <span class="tag">🚐 <b>彈性</b> 累的話留市區</span>
     </div>
 
-    <div class="leg" style="color:var(--sea)"><span class="dot" style="background:var(--sea)"></span><span class="flag">🇩🇰</span>丹麥（彈性安排）</div>
+    <div class="leg" style="color:var(--sea)"><span class="dot" style="background:var(--sea)"></span><span class="flag">🇩🇰</span>丹麥｜哥本哈根（慢步調 5 天）</div>
+
+    <div class="day dk">
+      <span class="num">Day 12</span><h3>布達佩斯 → 哥本哈根</h3>
+      <div class="body">上午從布達佩斯飛哥本哈根（約 2 小時）。下午到新港（Nyhavn）彩色屋運河邊散步，咖啡館坐著看船，慢慢收心。</div>
+      <span class="tag">✈ <b>交通</b> BUD→CPH 約 2 小時</span>
+      <span class="tag">🏨 <b>住宿</b> 哥本哈根 5 晚（同一間，免搬行李）</span>
+    </div>
+    <div class="day dk">
+      <span class="num">Day 13</span><h3>市中心慢逛</h3>
+      <div class="body">市政廳廣場、Strøget 步行街、圓塔（Rundetårn，內部平緩螺旋坡道、不用爬樓梯）。走累就在國王新廣場歇腳。景點集中、全程平地。</div>
+      <span class="tag">🚶 <b>步調</b> 市區步行、距離短</span>
+    </div>
+    <div class="day dk">
+      <span class="num">Day 14</span><h3>皇室與海濱</h3>
+      <div class="body">阿馬林堡宮看衛兵交接、腓特烈教堂，沿海濱步道散步到小美人魚像。下午到玫瑰宮（Rosenborg）與國王花園賞景。都是平地。</div>
+      <span class="tag">👑 <b>輕鬆</b> 海邊平路、隨時可坐下</span>
+    </div>
+    <div class="day dk">
+      <span class="num">Day 15</span><h3>近郊一日（彈性）</h3>
+      <div class="body">搭火車北上約 45 分鐘：選赫爾辛格的克倫堡（哈姆雷特城堡、臨海），或路易斯安那現代美術館（海景＋雕塑庭園，步調最悠閒）。累的話留市區再泡咖啡。</div>
+      <span class="tag">🚆 <b>交通</b> 區間火車，車程短</span>
+      <span class="tag">🛟 <b>彈性</b> 累就留市區</span>
+    </div>
+    <div class="day dk">
+      <span class="num">Day 16</span><h3>趣伏里 + 採買 → 準備回程</h3>
+      <div class="body">在趣伏里樂園（Tivoli）悠閒走逛花園，或回步行街採買伴手禮、整理行李。隔天從哥本哈根經阿姆斯特丹轉機回台北。</div>
+      <span class="tag">🎡 <b>放鬆</b> Tivoli 不趕點</span>
+      <span class="tag">✈ <b>回程</b> CPH→AMS→TPE</span>
+    </div>
+
     <div class="flex-block">
-      <b>丹麥約 3 天，行程先保留彈性。</b>布達佩斯結束後可飛哥本哈根停留幾天，再經阿姆斯特丹轉機回台北；
-      或把丹麥放在最開始。確定要排再補上每日內容。
+      <b>順序也可對調：</b>也可把丹麥放在最開始（台北 → 阿姆斯特丹 → 哥本哈根先停 5 天），再轉飛卑爾根接挪威段。
       <div style="margin-top:8px;">
-        <span style="font-size:12px;background:#fff;color:var(--sea);padding:3px 10px;border-radius:5px;">總天數約 15 天（含丹麥 3 天）</span>
+        <span style="font-size:12px;background:#fff;color:var(--sea);padding:3px 10px;border-radius:5px;">總天數約 17 天（挪威 6 天 + 匈牙利 5 天 + 丹麥 5 天 + 頭尾飛行）</span>
       </div>
     </div>
 
@@ -274,10 +333,10 @@
         <tr><th>項目</th><th class="r">金額（新台幣）</th><th>備註</th></tr>
         <tr><td>國際機票 2 人（去程全額 + 回程85折）</td><td class="r">NT$97,000–175,000</td><td>經濟選位 ~ 豪經，分開訂</td></tr>
         <tr><td>區內機票（OSL→BUD、BUD→CPH 等，2 人）</td><td class="r">NT$14,000–26,000</td><td>兩段</td></tr>
-        <tr><td>住宿 約 14 晚（四星，2 人）</td><td class="r">NT$90,000–145,000</td><td>布達佩斯比北歐便宜</td></tr>
+        <tr><td>住宿 約 16 晚（四星，2 人）</td><td class="r">NT$104,000–167,000</td><td>含哥本哈根 5 晚</td></tr>
         <tr><td>挪威縮影火車 + 遊船（2 人）</td><td class="r">NT$13,000–18,000</td><td></td></tr>
-        <tr><td>餐飲、門票、溫泉、雜支</td><td class="r">NT$85,000–125,000</td><td>匈牙利物價較低</td></tr>
-        <tr class="total"><td>合計（兩人）</td><td class="r">約 NT$27–47 萬</td><td>視艙等與住宿等級</td></tr>
+        <tr><td>餐飲、門票、溫泉、雜支</td><td class="r">NT$95,000–140,000</td><td>匈牙利物價較低</td></tr>
+        <tr class="total"><td>合計（兩人）</td><td class="r">約 NT$30–52 萬</td><td>視艙等與住宿等級</td></tr>
       </table>
     </div>
   </div>
@@ -318,8 +377,8 @@
   <div class="note">
     <h3>兩種方案怎麼選</h3>
     <ul>
-      <li><b>方案 A（約 11 天）：</b>時間較保守、把重點放在挪威峽灣，行程最輕鬆。</li>
-      <li><b>方案 B（約 15 天）：</b>時間彈性、想一次玩夠，加上布達佩斯的溫泉與多瑙河；匈牙利物價低，多幾天但平均每日花費被拉低。</li>
+      <li><b>方案 A（約 13 天）：</b>時間較保守、把重點放在挪威峽灣與哥本哈根，行程最輕鬆。</li>
+      <li><b>方案 B（約 17 天）：</b>時間彈性、想一次玩夠，加上布達佩斯的溫泉與多瑙河；匈牙利物價低，多幾天但平均每日花費被拉低。</li>
     </ul>
   </div>
 
