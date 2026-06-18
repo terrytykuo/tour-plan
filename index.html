@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爸媽的挪威行程</title>
+<style>
+  :root{
+    --bg:#f4f1ea;
+    --card:#ffffff;
+    --ink:#2b2b2b;
+    --muted:#7a7468;
+    --line:#e3ddd0;
+    --sea:#2f6f8f;
+    --sea-soft:#e6f0f4;
+    --fjord:#3d7a5d;
+    --fjord-soft:#e8f1ec;
+    --paprika:#b5552f;
+    --paprika-soft:#f6e7df;
+    --gold:#c8a14a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;font-family:"Helvetica Neue","PingFang TC","Microsoft JhengHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.7;
+  }
+  header{
+    background:linear-gradient(135deg,#1e4257 0%,#2f6f8f 45%,#3d7a5d 100%);
+    color:#fff;padding:42px 24px 36px;text-align:center;
+  }
+  header h1{margin:0 0 8px;font-size:28px;letter-spacing:1px;}
+  header p{margin:4px 0;opacity:.9;font-size:14.5px;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 18px 60px;}
+
+  .season{
+    background:var(--gold);color:#3a2e0e;margin:-16px auto 24px;max-width:920px;
+    border-radius:14px;padding:15px 22px;font-size:14px;
+    box-shadow:0 8px 24px rgba(0,0,0,.12);
+  }
+
+  .tabs{display:flex;gap:10px;justify-content:center;margin:26px 0 20px;flex-wrap:wrap;}
+  .tab{
+    background:var(--card);border:1.5px solid var(--line);border-radius:30px;
+    padding:11px 22px;cursor:pointer;font-size:15px;font-weight:600;color:var(--muted);
+    transition:.2s;
+  }
+  .tab:hover{border-color:var(--sea);color:var(--sea);}
+  .tab.active{background:var(--sea);border-color:var(--sea);color:#fff;}
+  .tab .sub{display:block;font-size:11.5px;font-weight:400;opacity:.8;margin-top:1px;}
+
+  .plan{display:none;}
+  .plan.active{display:block;animation:fade .3s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .plan-head{
+    background:var(--card);border-radius:14px;padding:18px 24px;margin-bottom:20px;
+    border:1px solid var(--line);
+  }
+  .plan-head h2{margin:0 0 6px;font-size:21px;}
+  .plan-head .meta{color:var(--muted);font-size:14px;}
+  .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-size:12.5px;padding:5px 12px;border-radius:20px;background:var(--fjord-soft);color:var(--fjord);font-weight:600;}
+  .chip.d{background:var(--sea-soft);color:var(--sea);}
+  .chip.h{background:var(--paprika-soft);color:var(--paprika);}
+
+  .leg{display:flex;align-items:center;gap:10px;margin:28px 0 12px;font-weight:700;font-size:16px;}
+  .leg .dot{width:13px;height:13px;border-radius:50%;flex:none;}
+  .leg.no .dot{background:var(--fjord);}
+  .leg.hu .dot{background:var(--paprika);}
+  .leg .flag{font-size:20px;}
+
+  .day{
+    background:var(--card);border:1px solid var(--line);border-left:5px solid var(--fjord);
+    border-radius:12px;padding:15px 20px;margin-bottom:13px;
+  }
+  .day.hu{border-left-color:var(--paprika);}
+  .day .num{
+    display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--fjord);
+    border-radius:6px;padding:2px 9px;margin-right:8px;vertical-align:middle;
+  }
+  .day.hu .num{background:var(--paprika);}
+  .day h3{display:inline;font-size:16px;margin:0;vertical-align:middle;}
+  .day .body{margin-top:8px;font-size:14.5px;}
+  .day .tag{
+    display:inline-block;font-size:12px;background:#f0ece2;color:var(--muted);
+    padding:2px 9px;border-radius:5px;margin:8px 6px 0 0;
+  }
+  .day .tag b{color:var(--ink);font-weight:600;}
+
+  .flex-block{
+    background:var(--sea-soft);border:1px dashed var(--sea);border-radius:12px;
+    padding:15px 20px;margin-bottom:13px;font-size:14.5px;
+  }
+  .flex-block b{color:var(--sea);}
+
+  .budget{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 20px 18px;margin-top:24px;}
+  .budget h3{font-size:18px;}
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);}
+  th{color:var(--muted);font-weight:600;font-size:13px;}
+  td.r,th.r{text-align:right;}
+  tr.total td{font-weight:700;border-top:2px solid var(--ink);border-bottom:none;color:var(--sea);}
+
+  .note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin-top:20px;font-size:14px;}
+  .note h3{margin-top:0;font-size:17px;}
+  .note ul{margin:8px 0;padding-left:20px;}
+  .note li{margin:6px 0;}
+
+  footer{text-align:center;color:var(--muted);font-size:12.5px;padding:24px 18px 40px;}
+  a{color:var(--sea);}
+</style>
+</head>
+<body>
+<header>
+  <h1>爸媽的挪威行程</h1>
+  <p>以挪威峽灣為主 · 丹麥彈性安排 · 可選加匈牙利</p>
+  <p style="font-size:13px;opacity:.8;">慢步調 · 自然風景優先</p>
+</header>
+
+<div class="season">
+  <strong>出發時間：建議 9 月初到中旬。</strong>
+  7 月到 8 月上旬住宿最貴、人最多；9 月為肩季，住宿與機票通常比夏季低約 15–30%，
+  峽灣天氣仍佳、白天還長、遊客較少。若要 8 月，建議挑 8 月下旬。
+</div>
+
+<div class="wrap">
+
+  <div class="tabs">
+    <div class="tab active" data-plan="a" onclick="show('a')">
+      方案 A　挪威為主
+      <span class="sub">挪威 + 丹麥 · 約 11 天</span>
+    </div>
+    <div class="tab" data-plan="b" onclick="show('b')">
+      方案 B　加匈牙利
+      <span class="sub">挪威 + 匈牙利 + 丹麥 · 約 15 天</span>
+    </div>
+  </div>
+
+  <!-- ================= PLAN A ================= -->
+  <div class="plan active" id="plan-a">
+    <div class="plan-head">
+      <h2>方案 A：挪威為主（約 11 天）</h2>
+      <div class="meta">核心是挪威峽灣，路線卑爾根 → 弗洛姆 → 奧斯陸。丹麥另外彈性安排幾天，放行程前或後都可以。</div>
+      <div class="chips">
+        <span class="chip">卑爾根 2 晚</span>
+        <span class="chip">弗洛姆峽灣 2 晚</span>
+        <span class="chip">奧斯陸 2 晚</span>
+        <span class="chip d">丹麥 約 3 晚（彈性）</span>
+      </div>
+    </div>
+
+    <div class="leg no"><span class="dot"></span><span class="flag">🇳🇴</span>挪威峽灣</div>
+
+    <div class="day">
+      <span class="num">Day 1</span><h3>台北 → 阿姆斯特丹轉機 → 卑爾根</h3>
+      <div class="body">搭長程航班，於阿姆斯特丹（AMS）轉機抵達卑爾根（BGO）。傍晚到達，先休息調時差。</div>
+      <span class="tag">✈ <b>交通</b> TPE→AMS→BGO</span>
+      <span class="tag">🏨 <b>住宿</b> 卑爾根 2 晚</span>
+    </div>
+    <div class="day">
+      <span class="num">Day 2</span><h3>卑爾根市區</h3>
+      <div class="body">世界遺產布呂根（Bryggen）老木屋區與魚市場。搭弗洛伊恩纜車（Fløibanen）上山看港灣全景，山上有平緩步道。</div>
+      <span class="tag">🚠 <b>輕鬆</b> 纜車代替爬山</span>
+    </div>
+    <div class="day">
+      <span class="num">Day 3</span><h3>挪威縮影：景觀火車 + 峽灣遊船 → 弗洛姆</h3>
+      <div class="body">經典「Norway in a Nutshell」路線，搭景觀火車與電動遊船穿越 UNESCO 松恩峽灣支線納柔依峽灣。全程坐著看景，傍晚抵達弗洛姆（Flåm）。</div>
+      <span class="tag">🚆⛴ <b>交通</b> 火車 + 遊船，全程不費力</span>
+      <span class="tag">🏨 <b>住宿</b> 弗洛姆 / 奧蘭 2 晚</span>
+    </div>
+    <div class="day">
+      <span class="num">Day 4</span><h3>弗洛姆峽灣日</h3>
+      <div class="body">上午到斯泰加斯坦觀景台（Stegastein）看峽灣，可包車上去。下午在峽灣邊散步，或搭小型峽灣遊船。安排寬鬆。</div>
+      <span class="tag">🚐 <b>建議</b> 包小巴上觀景台最省力</span>
+    </div>
+    <div class="day">
+      <span class="num">Day 5</span><h3>弗洛姆高山鐵路 + 卑爾根鐵路 → 奧斯陸</h3>
+      <div class="body">搭弗洛姆高山鐵路（沿途瀑布），轉卑爾根鐵路翻越山地高原，傍晚抵達奧斯陸。沿途多為山景。</div>
+      <span class="tag">🚆 <b>交通</b> 景觀火車，約大半天</span>
+      <span class="tag">🏨 <b>住宿</b> 奧斯陸 2 晚</span>
+    </div>
+    <div class="day">
+      <span class="num">Day 6</span><h3>奧斯陸</h3>
+      <div class="body">維格蘭雕塑公園（平地好走）、歌劇院屋頂、阿克爾碼頭（Aker Brygge）海邊。喜歡藝術可去孟克美術館。</div>
+      <span class="tag">🖼 <b>步調</b> 平緩、景點集中</span>
+    </div>
+
+    <div class="leg" style="color:var(--sea)"><span class="dot" style="background:var(--sea)"></span><span class="flag">🇩🇰</span>丹麥（彈性安排）</div>
+    <div class="flex-block">
+      <b>丹麥約 3 天，行程先保留彈性。</b>可放在挪威之後（奧斯陸 → 哥本哈根，飛行約 1 小時或搭過夜郵輪），
+      也可放在最開始（台北 → 阿姆斯特丹 → 哥本哈根，再轉飛卑爾根）。確定要排再補上每日內容。
+      最後從哥本哈根（或奧斯陸）經阿姆斯特丹轉機回台北。
+      <div style="margin-top:8px;">
+        <span class="day-tag" style="font-size:12px;background:#fff;color:var(--sea);padding:3px 10px;border-radius:5px;">總天數約 11 天（含丹麥 3 天）</span>
+      </div>
+    </div>
+
+    <div class="budget">
+      <h3>💰 方案 A 預算估算（兩人合計）</h3>
+      <table>
+        <tr><th>項目</th><th class="r">金額（新台幣）</th><th>備註</th></tr>
+        <tr><td>國際機票 2 人（去程全額 + 回程85折）</td><td class="r">NT$97,000–175,000</td><td>經濟選位 ~ 豪經，分開訂</td></tr>
+        <tr><td>區內機票（如 OSL↔CPH，2 人）</td><td class="r">NT$6,000–12,000</td><td>越早訂越便宜</td></tr>
+        <tr><td>住宿 約 9 晚（四星，2 人）</td><td class="r">NT$63,000–100,000</td><td>9 月肩季價</td></tr>
+        <tr><td>挪威縮影火車 + 遊船（2 人）</td><td class="r">NT$13,000–18,000</td><td>含景觀火車段</td></tr>
+        <tr><td>餐飲、門票、包車、雜支</td><td class="r">NT$55,000–85,000</td><td>北歐物價偏高</td></tr>
+        <tr class="total"><td>合計（兩人）</td><td class="r">約 NT$21–37 萬</td><td>視艙等與住宿等級</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ================= PLAN B ================= -->
+  <div class="plan" id="plan-b">
+    <div class="plan-head">
+      <h2>方案 B：挪威 + 匈牙利（約 15 天）</h2>
+      <div class="meta">挪威為主，玩完後從奧斯陸直飛布達佩斯加溫泉與多瑙河，丹麥同樣彈性安排。</div>
+      <div class="chips">
+        <span class="chip">卑爾根 2 晚</span>
+        <span class="chip">弗洛姆 2 晚</span>
+        <span class="chip">奧斯陸 2 晚</span>
+        <span class="chip h">布達佩斯 5 晚</span>
+        <span class="chip d">丹麥 約 3 晚（彈性）</span>
+      </div>
+    </div>
+
+    <div class="leg no"><span class="dot"></span><span class="flag">🇳🇴</span>挪威峽灣（Day 1–6 同方案 A）</div>
+    <div class="day">
+      <span class="num">Day 1–6</span><h3>同方案 A：卑爾根 → 弗洛姆峽灣 → 奧斯陸</h3>
+      <div class="body">前 6 天與方案 A 相同（卑爾根、挪威縮影峽灣、弗洛姆峽灣日、景觀火車到奧斯陸）。差別在第 7 天起轉往匈牙利。</div>
+      <span class="tag">🔁 <b>對照</b> 切到方案 A 看每日細節</span>
+    </div>
+
+    <div class="leg hu"><span class="dot"></span><span class="flag">🇭🇺</span>匈牙利｜布達佩斯</div>
+
+    <div class="day hu">
+      <span class="num">Day 7</span><h3>奧斯陸 → 布達佩斯</h3>
+      <div class="body">上午從奧斯陸直飛布達佩斯（約 2 小時）。下午抵達後在多瑙河畔散步，傍晚看鏈橋與國會大廈夜景。</div>
+      <span class="tag">✈ <b>交通</b> OSL→BUD 直飛</span>
+      <span class="tag">🏨 <b>住宿</b> 布達佩斯 5 晚（同一間，免搬行李）</span>
+    </div>
+    <div class="day hu">
+      <span class="num">Day 8</span><h3>布達側：城堡山</h3>
+      <div class="body">搭纜車上城堡山，逛布達城堡、馬提亞斯教堂、漁人堡，俯瞰多瑙河與佩斯城區。</div>
+      <span class="tag">🚠 <b>輕鬆</b> 纜車上山不爬坡</span>
+    </div>
+    <div class="day hu">
+      <span class="num">Day 9</span><h3>溫泉日</h3>
+      <div class="body">到百年歷史的塞切尼溫泉（Széchenyi）泡露天溫泉，對長輩筋骨舒適。下午休息。</div>
+      <span class="tag">♨ <b>放鬆</b> 歐洲最大藥用溫泉</span>
+    </div>
+    <div class="day hu">
+      <span class="num">Day 10</span><h3>佩斯側：歷史與市場</h3>
+      <div class="body">國會大廈（可預約導覽）、聖伊斯特凡大教堂、中央市場大廳採買。傍晚可搭多瑙河遊船看夜景。</div>
+      <span class="tag">⛵ <b>選項</b> 多瑙河遊船</span>
+    </div>
+    <div class="day hu">
+      <span class="num">Day 11</span><h3>多瑙河灣一日遊（彈性）</h3>
+      <div class="body">往北到藝術小鎮聖坦德（Szentendre）或維謝格拉德，沿多瑙河的鄉村風光。想休息也可留市區再泡一次溫泉。</div>
+      <span class="tag">🚐 <b>彈性</b> 累的話留市區</span>
+    </div>
+
+    <div class="leg" style="color:var(--sea)"><span class="dot" style="background:var(--sea)"></span><span class="flag">🇩🇰</span>丹麥（彈性安排）</div>
+    <div class="flex-block">
+      <b>丹麥約 3 天，行程先保留彈性。</b>布達佩斯結束後可飛哥本哈根停留幾天，再經阿姆斯特丹轉機回台北；
+      或把丹麥放在最開始。確定要排再補上每日內容。
+      <div style="margin-top:8px;">
+        <span style="font-size:12px;background:#fff;color:var(--sea);padding:3px 10px;border-radius:5px;">總天數約 15 天（含丹麥 3 天）</span>
+      </div>
+    </div>
+
+    <div class="budget">
+      <h3>💰 方案 B 預算估算（兩人合計）</h3>
+      <table>
+        <tr><th>項目</th><th class="r">金額（新台幣）</th><th>備註</th></tr>
+        <tr><td>國際機票 2 人（去程全額 + 回程85折）</td><td class="r">NT$97,000–175,000</td><td>經濟選位 ~ 豪經，分開訂</td></tr>
+        <tr><td>區內機票（OSL→BUD、BUD→CPH 等，2 人）</td><td class="r">NT$14,000–26,000</td><td>兩段</td></tr>
+        <tr><td>住宿 約 14 晚（四星，2 人）</td><td class="r">NT$90,000–145,000</td><td>布達佩斯比北歐便宜</td></tr>
+        <tr><td>挪威縮影火車 + 遊船（2 人）</td><td class="r">NT$13,000–18,000</td><td></td></tr>
+        <tr><td>餐飲、門票、溫泉、雜支</td><td class="r">NT$85,000–125,000</td><td>匈牙利物價較低</td></tr>
+        <tr class="total"><td>合計（兩人）</td><td class="r">約 NT$27–47 萬</td><td>視艙等與住宿等級</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- shared: flights -->
+  <div class="note">
+    <h3>✈️ 回程機票（已套華航 85 折）</h3>
+    <p style="margin:6px 0 4px;font-size:13.5px;color:var(--muted);">
+      依你查到的 CPH→TPE 票價換算（1 EUR ≈ 36.6 TWD），折扣碼 85 折僅適用回台灣這段。
+      以下優先列「經阿姆斯特丹轉機」的班次，與行程轉機點一致。
+    </p>
+    <table>
+      <tr><th>艙等</th><th>原價（EUR）</th><th class="r">85 折後（EUR）</th><th class="r">每人約（NT$）</th><th class="r">兩人約</th></tr>
+      <tr><td>經濟艙（選位）</td><td>719.84</td><td class="r">611.9</td><td class="r">22,400</td><td class="r">44,800</td></tr>
+      <tr><td>豪華經濟艙</td><td>1,288.22</td><td class="r">1,095.0</td><td class="r">40,100</td><td class="r">80,200</td></tr>
+      <tr><td>商務艙</td><td>2,326.62</td><td class="r">1,977.6</td><td class="r">72,400</td><td class="r">144,800</td></tr>
+    </table>
+    <p style="margin:10px 0 0;font-size:13px;color:var(--muted);">
+      ・折扣替兩人省下約：經濟 NT$7,900、豪經 NT$14,100、商務 NT$25,500。<br>
+      ・以上僅回程；<b>去程（台北→歐洲）需另計、不適用此折扣</b>，價格與同艙等回程相近。<br>
+      ・最便宜回程經濟艙是經倫敦 BA 那班（€682.49 → 折後 €580 ≈ NT$21,200），但轉機點與行程不同，行李/轉機較不順。
+    </p>
+  </div>
+
+  <!-- shared notes -->
+  <div class="note">
+    <h3>📌 規劃提醒</h3>
+    <ul>
+      <li><b>機票開法：</b>可請旅行社開「多點進出」機票，例如台北進、不同城市回，省去原路折返。長輩若想多點空間，可選經濟艙先付費選位，或升等豪華經濟艙。</li>
+      <li><b>住宿早訂：</b>峽灣區（弗洛姆、卑爾根）旅館少，9 月雖是肩季仍熱門，建議提前 3–4 個月訂。</li>
+      <li><b>步調：</b>每地都安排住同一間旅館減少搬行李；抵達日與長途移動日後留半天休息。</li>
+      <li><b>挪威縮影分段：</b>本行程在弗洛姆住 2 晚，不一天衝完，較從容。</li>
+      <li><b>天氣：</b>9 月北歐白天約 12–18°C，日夜溫差大，帶防風外套與好走的鞋；峽灣與山區偶有陣雨。</li>
+      <li><b>保險：</b>建議投保含醫療的旅平險，常用藥備足並隨身攜帶。</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <h3>兩種方案怎麼選</h3>
+    <ul>
+      <li><b>方案 A（約 11 天）：</b>時間較保守、把重點放在挪威峽灣，行程最輕鬆。</li>
+      <li><b>方案 B（約 15 天）：</b>時間彈性、想一次玩夠，加上布達佩斯的溫泉與多瑙河；匈牙利物價低，多幾天但平均每日花費被拉低。</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  行程僅供參考，價格與班次以訂購當下為準<br>
+  參考來源：Fjord Tours（挪威縮影）、VisitBergen、北歐旅遊季節指南
+</footer>
+
+<script>
+  function show(p){
+    document.querySelectorAll('.plan').forEach(e=>e.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
+    document.getElementById('plan-'+p).classList.add('active');
+    document.querySelector('.tab[data-plan="'+p+'"]').classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+</script>
+</body>
+</html>
