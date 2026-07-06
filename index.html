@@ -3,402 +3,187 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>爸媽的挪威行程</title>
+<title>北歐家庭行程</title>
 <style>
   :root{
-    --bg:#f4f1ea;
-    --card:#ffffff;
-    --ink:#2b2b2b;
-    --muted:#7a7468;
-    --line:#e3ddd0;
-    --sea:#2f6f8f;
-    --sea-soft:#e6f0f4;
-    --fjord:#3d7a5d;
-    --fjord-soft:#e8f1ec;
-    --paprika:#b5552f;
-    --paprika-soft:#f6e7df;
-    --gold:#c8a14a;
+    --bg:#f4f1ea;--card:#ffffff;--ink:#2b2b2b;--muted:#7a7468;--line:#e3ddd0;
+    --sea:#2f6f8f;--sea-soft:#e6f0f4;--fjord:#3d7a5d;--fjord-soft:#e8f1ec;
+    --paprika:#b5552f;--paprika-soft:#f6e7df;--gold:#c8a14a;
   }
   *{box-sizing:border-box;}
-  body{
-    margin:0;font-family:"Helvetica Neue","PingFang TC","Microsoft JhengHei",sans-serif;
-    background:var(--bg);color:var(--ink);line-height:1.7;
-  }
-  header{
-    background:linear-gradient(135deg,#1e4257 0%,#2f6f8f 45%,#3d7a5d 100%);
-    color:#fff;padding:42px 24px 36px;text-align:center;
-  }
+  body{margin:0;font-family:"Helvetica Neue","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;}
+  header{background:linear-gradient(135deg,#1e4257 0%,#2f6f8f 45%,#3d7a5d 100%);color:#fff;padding:42px 24px 36px;text-align:center;}
   header h1{margin:0 0 8px;font-size:28px;letter-spacing:1px;}
   header p{margin:4px 0;opacity:.9;font-size:14.5px;}
   .wrap{max-width:960px;margin:0 auto;padding:0 18px 60px;}
-
-  .season{
-    background:var(--gold);color:#3a2e0e;margin:-16px auto 24px;max-width:920px;
-    border-radius:14px;padding:15px 22px;font-size:14px;
-    box-shadow:0 8px 24px rgba(0,0,0,.12);
-  }
-
-  .tabs{display:flex;gap:10px;justify-content:center;margin:26px 0 20px;flex-wrap:wrap;}
-  .tab{
-    background:var(--card);border:1.5px solid var(--line);border-radius:30px;
-    padding:11px 22px;cursor:pointer;font-size:15px;font-weight:600;color:var(--muted);
-    transition:.2s;
-  }
-  .tab:hover{border-color:var(--sea);color:var(--sea);}
-  .tab.active{background:var(--sea);border-color:var(--sea);color:#fff;}
-  .tab .sub{display:block;font-size:11.5px;font-weight:400;opacity:.8;margin-top:1px;}
-
-  .plan{display:none;}
-  .plan.active{display:block;animation:fade .3s ease;}
-  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
-
-  .plan-head{
-    background:var(--card);border-radius:14px;padding:18px 24px;margin-bottom:20px;
-    border:1px solid var(--line);
-  }
+  .season{background:var(--gold);color:#3a2e0e;margin:-16px auto 24px;max-width:920px;border-radius:14px;padding:15px 22px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.12);}
+  .plan-head{background:var(--card);border-radius:14px;padding:18px 24px;margin:26px 0 20px;border:1px solid var(--line);}
   .plan-head h2{margin:0 0 6px;font-size:21px;}
   .plan-head .meta{color:var(--muted);font-size:14px;}
   .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;}
   .chip{font-size:12.5px;padding:5px 12px;border-radius:20px;background:var(--fjord-soft);color:var(--fjord);font-weight:600;}
   .chip.d{background:var(--sea-soft);color:var(--sea);}
-  .chip.h{background:var(--paprika-soft);color:var(--paprika);}
-
+  .chip.done{background:#e6f4ea;color:#2e7d4f;border:1px solid #b6e0c4;}
   .leg{display:flex;align-items:center;gap:10px;margin:28px 0 12px;font-weight:700;font-size:16px;}
-  .leg .dot{width:13px;height:13px;border-radius:50%;flex:none;}
-  .leg.no .dot{background:var(--fjord);}
-  .leg.hu .dot{background:var(--paprika);}
+  .leg .dot{width:13px;height:13px;border-radius:50%;flex:none;background:var(--fjord);}
+  .leg.dk .dot{background:var(--sea);}
   .leg .flag{font-size:20px;}
-
-  .day{
-    background:var(--card);border:1px solid var(--line);border-left:5px solid var(--fjord);
-    border-radius:12px;padding:15px 20px;margin-bottom:13px;
-  }
-  .day.hu{border-left-color:var(--paprika);}
+  .day{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--fjord);border-radius:12px;padding:15px 20px;margin-bottom:13px;}
   .day.dk{border-left-color:var(--sea);}
-  .day .num{
-    display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--fjord);
-    border-radius:6px;padding:2px 9px;margin-right:8px;vertical-align:middle;
-  }
-  .day.hu .num{background:var(--paprika);}
+  .day .num{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--fjord);border-radius:6px;padding:2px 9px;margin-right:8px;vertical-align:middle;}
   .day.dk .num{background:var(--sea);}
   .day h3{display:inline;font-size:16px;margin:0;vertical-align:middle;}
   .day .body{margin-top:8px;font-size:14.5px;}
-  .day .tag{
-    display:inline-block;font-size:12px;background:#f0ece2;color:var(--muted);
-    padding:2px 9px;border-radius:5px;margin:8px 6px 0 0;
-  }
+  .day .tag{display:inline-block;font-size:12px;background:#f0ece2;color:var(--muted);padding:2px 9px;border-radius:5px;margin:8px 6px 0 0;}
   .day .tag b{color:var(--ink);font-weight:600;}
-
-  .flex-block{
-    background:var(--sea-soft);border:1px dashed var(--sea);border-radius:12px;
-    padding:15px 20px;margin-bottom:13px;font-size:14.5px;
-  }
-  .flex-block b{color:var(--sea);}
-
+  .day .tag.ok{background:#e6f4ea;color:#2e7d4f;}
   .budget{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 20px 18px;margin-top:24px;}
   .budget h3{font-size:18px;}
   table{width:100%;border-collapse:collapse;font-size:14px;}
-  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
   th{color:var(--muted);font-weight:600;font-size:13px;}
-  td.r,th.r{text-align:right;}
-  tr.total td{font-weight:700;border-top:2px solid var(--ink);border-bottom:none;color:var(--sea);}
-
+  .ok{color:#2e7d4f;font-weight:700;}
+  .wait{color:var(--paprika);font-weight:700;}
   .note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin-top:20px;font-size:14px;}
   .note h3{margin-top:0;font-size:17px;}
   .note ul{margin:8px 0;padding-left:20px;}
   .note li{margin:6px 0;}
-
+  .warn{background:var(--paprika-soft);border:1px solid #e6c3b2;border-radius:14px;padding:16px 22px;margin-top:20px;font-size:14px;}
+  .warn h3{margin-top:0;font-size:17px;color:var(--paprika);}
   footer{text-align:center;color:var(--muted);font-size:12.5px;padding:24px 18px 40px;}
   a{color:var(--sea);}
 </style>
 </head>
 <body>
 <header>
-  <h1>爸媽的挪威行程</h1>
-  <p>以挪威峽灣為主 · 丹麥 5 天慢步調 · 可選加匈牙利</p>
-  <p style="font-size:13px;opacity:.8;">慢步調 · 自然風景優先</p>
+  <h1>北歐家庭行程</h1>
+  <p>3 人（爸媽 + 1）· 哥本哈根進出 · 挪威峽灣縮影</p>
+  <p style="font-size:13px;opacity:.8;">8/21 出發 · 慢步調 · 自然風景優先</p>
 </header>
 
 <div class="season">
-  <strong>出發時間：建議 9 月初到中旬。</strong>
-  7 月到 8 月上旬住宿最貴、人最多；9 月為肩季，住宿與機票通常比夏季低約 15–30%，
-  峽灣天氣仍佳、白天還長、遊客較少。若要 8 月，建議挑 8 月下旬。
+  <strong>日期錨點：Flåm 住宿（Flåm Ferdaminne）已訂 9/1–9/3，全段以此回推。</strong>
+  9 月初為肩季，峽灣天氣仍佳、白天還長、遊客較少；但峽灣區旅館少，奧斯陸與卑爾根住宿、卑爾根線火車仍須盡早訂。
 </div>
 
 <div class="wrap">
 
-  <div class="tabs">
-    <div class="tab active" data-plan="a" onclick="show('a')">
-      方案 A　挪威為主
-      <span class="sub">挪威 + 丹麥 · 約 13 天</span>
-    </div>
-    <div class="tab" data-plan="b" onclick="show('b')">
-      方案 B　加匈牙利
-      <span class="sub">挪威 + 匈牙利 + 丹麥 · 約 17 天</span>
-    </div>
-  </div>
-
-  <!-- ================= PLAN A ================= -->
-  <div class="plan active" id="plan-a">
-    <div class="plan-head">
-      <h2>方案 A：挪威為主（約 13 天）</h2>
-      <div class="meta">核心是挪威峽灣，路線卑爾根 → 弗洛姆 → 奧斯陸，最後到丹麥哥本哈根放慢 5 天收尾。</div>
-      <div class="chips">
-        <span class="chip">卑爾根 2 晚</span>
-        <span class="chip">弗洛姆峽灣 2 晚</span>
-        <span class="chip">奧斯陸 2 晚</span>
-        <span class="chip d">哥本哈根 5 晚（住自家・免住宿費）</span>
-      </div>
-    </div>
-
-    <div class="leg no"><span class="dot"></span><span class="flag">🇳🇴</span>挪威峽灣</div>
-
-    <div class="day">
-      <span class="num">Day 1</span><h3>台北 → 阿姆斯特丹轉機 → 卑爾根</h3>
-      <div class="body">搭長程航班，於阿姆斯特丹（AMS）轉機抵達卑爾根（BGO）。傍晚到達，先休息調時差。</div>
-      <span class="tag">✈ <b>交通</b> TPE→AMS→BGO</span>
-      <span class="tag">🏨 <b>住宿</b> 卑爾根 2 晚</span>
-    </div>
-    <div class="day">
-      <span class="num">Day 2</span><h3>卑爾根市區</h3>
-      <div class="body">世界遺產布呂根（Bryggen）老木屋區與魚市場。搭弗洛伊恩纜車（Fløibanen）上山看港灣全景，山上有平緩步道。</div>
-      <span class="tag">🚠 <b>輕鬆</b> 纜車代替爬山</span>
-    </div>
-    <div class="day">
-      <span class="num">Day 3</span><h3>挪威縮影：景觀火車 + 峽灣遊船 → 弗洛姆</h3>
-      <div class="body">經典「Norway in a Nutshell」路線，搭景觀火車與電動遊船穿越 UNESCO 松恩峽灣支線納柔依峽灣。全程坐著看景，傍晚抵達弗洛姆（Flåm）。</div>
-      <span class="tag">🚆⛴ <b>交通</b> 火車 + 遊船，全程不費力</span>
-      <span class="tag">🏨 <b>住宿</b> 弗洛姆 / 奧蘭 2 晚</span>
-    </div>
-    <div class="day">
-      <span class="num">Day 4</span><h3>弗洛姆峽灣日</h3>
-      <div class="body">上午到斯泰加斯坦觀景台（Stegastein）看峽灣，可包車上去。下午在峽灣邊散步，或搭小型峽灣遊船。安排寬鬆。</div>
-      <span class="tag">🚐 <b>建議</b> 包小巴上觀景台最省力</span>
-    </div>
-    <div class="day">
-      <span class="num">Day 5</span><h3>弗洛姆高山鐵路 + 卑爾根鐵路 → 奧斯陸</h3>
-      <div class="body">搭弗洛姆高山鐵路（沿途瀑布），轉卑爾根鐵路翻越山地高原，傍晚抵達奧斯陸。沿途多為山景。</div>
-      <span class="tag">🚆 <b>交通</b> 景觀火車，約大半天</span>
-      <span class="tag">🏨 <b>住宿</b> 奧斯陸 2 晚</span>
-    </div>
-    <div class="day">
-      <span class="num">Day 6</span><h3>奧斯陸</h3>
-      <div class="body">維格蘭雕塑公園（平地好走）、歌劇院屋頂、阿克爾碼頭（Aker Brygge）海邊。喜歡藝術可去孟克美術館。</div>
-      <span class="tag">🖼 <b>步調</b> 平緩、景點集中</span>
-    </div>
-
-    <div class="leg" style="color:var(--sea)"><span class="dot" style="background:var(--sea)"></span><span class="flag">🇩🇰</span>丹麥｜哥本哈根（慢步調 5 天）</div>
-
-    <div class="day dk">
-      <span class="num">Day 7</span><h3>奧斯陸 → 哥本哈根</h3>
-      <div class="body">上午從奧斯陸飛哥本哈根（約 1 小時，也可改搭過夜郵輪）。下午到新港（Nyhavn）彩色屋運河邊散步，找間咖啡館坐著看船。輕鬆收心。</div>
-      <span class="tag">✈ <b>交通</b> OSL→CPH 約 1 小時</span>
-      <span class="tag">🏠 <b>住宿</b> 住自己家 5 晚（免住宿費・免搬行李）</span>
-    </div>
-    <div class="day dk">
-      <span class="num">Day 8</span><h3>市中心慢逛</h3>
-      <div class="body">市政廳廣場、Strøget 步行街、圓塔（Rundetårn，內部是平緩螺旋坡道、不用爬樓梯）。走累就在國王新廣場歇腳。景點集中、全程平地。</div>
-      <span class="tag">🚶 <b>步調</b> 市區步行、距離短</span>
-    </div>
-    <div class="day dk">
-      <span class="num">Day 9</span><h3>皇室與海濱</h3>
-      <div class="body">阿馬林堡宮看衛兵交接、腓特烈教堂（大理石教堂），沿海濱步道散步到小美人魚像。下午到玫瑰宮（Rosenborg）與國王花園賞景。都是平地。</div>
-      <span class="tag">👑 <b>輕鬆</b> 海邊平路、隨時可坐下</span>
-    </div>
-    <div class="day dk">
-      <span class="num">Day 10</span><h3>近郊一日（彈性）</h3>
-      <div class="body">搭火車北上約 45 分鐘：選赫爾辛格的克倫堡（哈姆雷特城堡、臨海），或路易斯安那現代美術館（海景＋雕塑庭園，步調最悠閒）。累的話留市區再泡咖啡。</div>
-      <span class="tag">🚆 <b>交通</b> 區間火車，車程短</span>
-      <span class="tag">🛟 <b>彈性</b> 累就留市區</span>
-    </div>
-    <div class="day dk">
-      <span class="num">Day 11</span><h3>趣伏里 + 採買 → 準備回程</h3>
-      <div class="body">在趣伏里樂園（Tivoli）悠閒走逛花園，或回步行街採買伴手禮、整理行李。隔天從哥本哈根經阿姆斯特丹轉機回台北。</div>
-      <span class="tag">🎡 <b>放鬆</b> Tivoli 不趕點</span>
-      <span class="tag">✈ <b>回程</b> CPH→AMS→TPE</span>
-    </div>
-
-    <div class="flex-block">
-      <b>💡 丹麥這 5 天住自己家，零住宿費</b>，是全程最省的一段，餐食也能在家解決。<br>
-      <b>順序也可對調：</b>若想先玩丹麥，可台北 → 阿姆斯特丹 → 哥本哈根先住 5 天，再轉飛卑爾根開始挪威段。
-      <div style="margin-top:8px;">
-        <span class="day-tag" style="font-size:12px;background:#fff;color:var(--sea);padding:3px 10px;border-radius:5px;">總天數約 13 天（挪威 6 天 + 丹麥 5 天 + 頭尾飛行）</span>
-      </div>
-    </div>
-
-    <div class="budget">
-      <h3>💰 方案 A 預算估算（兩人合計）</h3>
-      <table>
-        <tr><th>項目</th><th class="r">金額（新台幣）</th><th>備註</th></tr>
-        <tr><td>國際機票 2 人（去程全額 + 回程85折）</td><td class="r">NT$97,000–175,000</td><td>經濟選位 ~ 豪經，分開訂</td></tr>
-        <tr><td>區內機票（如 OSL↔CPH，2 人）</td><td class="r">NT$6,000–12,000</td><td>越早訂越便宜</td></tr>
-        <tr><td>住宿 約 6 晚（挪威，四星，2 人）</td><td class="r">NT$48,000–80,000</td><td>丹麥住自家、0 元</td></tr>
-        <tr><td>挪威縮影火車 + 遊船（2 人）</td><td class="r">NT$13,000–18,000</td><td>含景觀火車段</td></tr>
-        <tr><td>餐飲、門票、包車、雜支</td><td class="r">NT$55,000–88,000</td><td>丹麥餐食可在家省</td></tr>
-        <tr class="total"><td>合計（兩人）</td><td class="r">約 NT$22–37 萬</td><td>視艙等與住宿等級</td></tr>
-      </table>
+  <div class="plan-head">
+    <h2>整段動線</h2>
+    <div class="meta">台北 → 哥本哈根（過夜船跨海）→ 奧斯陸 → Flåm 峽灣 → 卑爾根 → 飛回哥本哈根 → 台北。</div>
+    <div class="chips">
+      <span class="chip d">哥本哈根 8 晚（8/22–8/30）</span>
+      <span class="chip d">過夜船跨海</span>
+      <span class="chip">奧斯陸 1 晚（8/31）</span>
+      <span class="chip done">✅ Flåm 2 晚（9/1–9/3 已訂）</span>
+      <span class="chip">卑爾根 1 晚（9/3）</span>
+      <span class="chip done">✅ 挪威縮影火車/遊船/巴士全段已訂</span>
     </div>
   </div>
 
-  <!-- ================= PLAN B ================= -->
-  <div class="plan" id="plan-b">
-    <div class="plan-head">
-      <h2>方案 B：挪威 + 匈牙利（約 17 天）</h2>
-      <div class="meta">挪威為主，玩完後從奧斯陸直飛布達佩斯加溫泉與多瑙河，最後到丹麥哥本哈根放慢 5 天收尾。</div>
-      <div class="chips">
-        <span class="chip">卑爾根 2 晚</span>
-        <span class="chip">弗洛姆 2 晚</span>
-        <span class="chip">奧斯陸 2 晚</span>
-        <span class="chip h">布達佩斯 5 晚</span>
-        <span class="chip d">哥本哈根 5 晚（住自家・免住宿費）</span>
-      </div>
-    </div>
+  <div class="leg dk"><span class="dot"></span><span class="flag">🇩🇰</span>丹麥｜哥本哈根</div>
 
-    <div class="leg no"><span class="dot"></span><span class="flag">🇳🇴</span>挪威峽灣（Day 1–6 同方案 A）</div>
-    <div class="day">
-      <span class="num">Day 1–6</span><h3>同方案 A：卑爾根 → 弗洛姆峽灣 → 奧斯陸</h3>
-      <div class="body">前 6 天與方案 A 相同（卑爾根、挪威縮影峽灣、弗洛姆峽灣日、景觀火車到奧斯陸）。差別在第 7 天起轉往匈牙利。</div>
-      <span class="tag">🔁 <b>對照</b> 切到方案 A 看每日細節</span>
-    </div>
-
-    <div class="leg hu"><span class="dot"></span><span class="flag">🇭🇺</span>匈牙利｜布達佩斯</div>
-
-    <div class="day hu">
-      <span class="num">Day 7</span><h3>奧斯陸 → 布達佩斯</h3>
-      <div class="body">上午從奧斯陸直飛布達佩斯（約 2 小時）。下午抵達後在多瑙河畔散步，傍晚看鏈橋與國會大廈夜景。</div>
-      <span class="tag">✈ <b>交通</b> OSL→BUD 直飛</span>
-      <span class="tag">🏨 <b>住宿</b> 布達佩斯 5 晚（同一間，免搬行李）</span>
-    </div>
-    <div class="day hu">
-      <span class="num">Day 8</span><h3>布達側：城堡山</h3>
-      <div class="body">搭纜車上城堡山，逛布達城堡、馬提亞斯教堂、漁人堡，俯瞰多瑙河與佩斯城區。</div>
-      <span class="tag">🚠 <b>輕鬆</b> 纜車上山不爬坡</span>
-    </div>
-    <div class="day hu">
-      <span class="num">Day 9</span><h3>溫泉日</h3>
-      <div class="body">到百年歷史的塞切尼溫泉（Széchenyi）泡露天溫泉，對長輩筋骨舒適。下午休息。</div>
-      <span class="tag">♨ <b>放鬆</b> 歐洲最大藥用溫泉</span>
-    </div>
-    <div class="day hu">
-      <span class="num">Day 10</span><h3>佩斯側：歷史與市場</h3>
-      <div class="body">國會大廈（可預約導覽）、聖伊斯特凡大教堂、中央市場大廳採買。傍晚可搭多瑙河遊船看夜景。</div>
-      <span class="tag">⛵ <b>選項</b> 多瑙河遊船</span>
-    </div>
-    <div class="day hu">
-      <span class="num">Day 11</span><h3>多瑙河灣一日遊（彈性）</h3>
-      <div class="body">往北到藝術小鎮聖坦德（Szentendre）或維謝格拉德，沿多瑙河的鄉村風光。想休息也可留市區再泡一次溫泉。</div>
-      <span class="tag">🚐 <b>彈性</b> 累的話留市區</span>
-    </div>
-
-    <div class="leg" style="color:var(--sea)"><span class="dot" style="background:var(--sea)"></span><span class="flag">🇩🇰</span>丹麥｜哥本哈根（慢步調 5 天）</div>
-
-    <div class="day dk">
-      <span class="num">Day 12</span><h3>布達佩斯 → 哥本哈根</h3>
-      <div class="body">上午從布達佩斯飛哥本哈根（約 2 小時）。下午到新港（Nyhavn）彩色屋運河邊散步，咖啡館坐著看船，慢慢收心。</div>
-      <span class="tag">✈ <b>交通</b> BUD→CPH 約 2 小時</span>
-      <span class="tag">🏠 <b>住宿</b> 住自己家 5 晚（免住宿費・免搬行李）</span>
-    </div>
-    <div class="day dk">
-      <span class="num">Day 13</span><h3>市中心慢逛</h3>
-      <div class="body">市政廳廣場、Strøget 步行街、圓塔（Rundetårn，內部平緩螺旋坡道、不用爬樓梯）。走累就在國王新廣場歇腳。景點集中、全程平地。</div>
-      <span class="tag">🚶 <b>步調</b> 市區步行、距離短</span>
-    </div>
-    <div class="day dk">
-      <span class="num">Day 14</span><h3>皇室與海濱</h3>
-      <div class="body">阿馬林堡宮看衛兵交接、腓特烈教堂，沿海濱步道散步到小美人魚像。下午到玫瑰宮（Rosenborg）與國王花園賞景。都是平地。</div>
-      <span class="tag">👑 <b>輕鬆</b> 海邊平路、隨時可坐下</span>
-    </div>
-    <div class="day dk">
-      <span class="num">Day 15</span><h3>近郊一日（彈性）</h3>
-      <div class="body">搭火車北上約 45 分鐘：選赫爾辛格的克倫堡（哈姆雷特城堡、臨海），或路易斯安那現代美術館（海景＋雕塑庭園，步調最悠閒）。累的話留市區再泡咖啡。</div>
-      <span class="tag">🚆 <b>交通</b> 區間火車，車程短</span>
-      <span class="tag">🛟 <b>彈性</b> 累就留市區</span>
-    </div>
-    <div class="day dk">
-      <span class="num">Day 16</span><h3>趣伏里 + 採買 → 準備回程</h3>
-      <div class="body">在趣伏里樂園（Tivoli）悠閒走逛花園，或回步行街採買伴手禮、整理行李。隔天從哥本哈根經阿姆斯特丹轉機回台北。</div>
-      <span class="tag">🎡 <b>放鬆</b> Tivoli 不趕點</span>
-      <span class="tag">✈ <b>回程</b> CPH→AMS→TPE</span>
-    </div>
-
-    <div class="flex-block">
-      <b>💡 丹麥這 5 天住自己家，零住宿費</b>，是全程最省的一段，餐食也能在家解決。<br>
-      <b>順序也可對調：</b>也可把丹麥放在最開始（台北 → 阿姆斯特丹 → 哥本哈根先住 5 天），再轉飛卑爾根接挪威段。
-      <div style="margin-top:8px;">
-        <span style="font-size:12px;background:#fff;color:var(--sea);padding:3px 10px;border-radius:5px;">總天數約 17 天（挪威 6 天 + 匈牙利 5 天 + 丹麥 5 天 + 頭尾飛行）</span>
-      </div>
-    </div>
-
-    <div class="budget">
-      <h3>💰 方案 B 預算估算（兩人合計）</h3>
-      <table>
-        <tr><th>項目</th><th class="r">金額（新台幣）</th><th>備註</th></tr>
-        <tr><td>國際機票 2 人（去程全額 + 回程85折）</td><td class="r">NT$97,000–175,000</td><td>經濟選位 ~ 豪經，分開訂</td></tr>
-        <tr><td>區內機票（OSL→BUD、BUD→CPH 等，2 人）</td><td class="r">NT$14,000–26,000</td><td>兩段</td></tr>
-        <tr><td>住宿 約 11 晚（挪威+布達佩斯，2 人）</td><td class="r">NT$78,000–130,000</td><td>丹麥住自家、0 元</td></tr>
-        <tr><td>挪威縮影火車 + 遊船（2 人）</td><td class="r">NT$13,000–18,000</td><td></td></tr>
-        <tr><td>餐飲、門票、溫泉、雜支</td><td class="r">NT$85,000–125,000</td><td>丹麥餐食可在家省</td></tr>
-        <tr class="total"><td>合計（兩人）</td><td class="r">約 NT$29–48 萬</td><td>視艙等與住宿等級</td></tr>
-      </table>
-    </div>
+  <div class="day dk">
+    <span class="num">8/21–22</span><h3>台北 → 阿姆斯特丹轉機 → 哥本哈根</h3>
+    <div class="body">8/21 23:10 從桃園出發，經阿姆斯特丹（AMS）轉機，8/22 11:50 抵達哥本哈根（CPH）。華航 CI73 / SK552。</div>
+    <span class="tag">✈ <b>交通</b> TPE→AMS→CPH</span>
+    <span class="tag">🧳 <b>飛行</b> 約 18h40m（含轉機）</span>
+  </div>
+  <div class="day dk">
+    <span class="num">8/22–30</span><h3>哥本哈根（8 晚）</h3>
+    <div class="body">慢步調休息與市區漫遊（新港、市政廳、步行街、海濱、近郊一日等）。此段細節先保留、之後再排。</div>
+    <span class="tag">🏠 <b>住宿</b> 哥本哈根 8 晚（待定）</span>
+    <span class="tag">🛟 <b>步調</b> 彈性、不趕點</span>
+  </div>
+  <div class="day dk">
+    <span class="num">8/30–31</span><h3>哥本哈根 → 奧斯陸（過夜船）</h3>
+    <div class="body">8/30 傍晚約 16:30 搭 Go Nordic Cruiseline「Nordic Crown」過夜船（原 DFDS 航線），船上過一夜，8/31 上午約 10:00 抵達奧斯陸港。</div>
+    <span class="tag">🚢 <b>交通</b> CPH→OSL 過夜船 ~17h</span>
+    <span class="tag">💺 <b>艙房</b> 內艙 / 海景，3 人一艙</span>
   </div>
 
-  <!-- shared: flights -->
-  <div class="note">
-    <h3>✈️ 回程機票（已套華航 85 折）</h3>
-    <p style="margin:6px 0 4px;font-size:13.5px;color:var(--muted);">
-      依你查到的 CPH→TPE 票價換算（1 EUR ≈ 36.6 TWD），折扣碼 85 折僅適用回台灣這段。
-      以下優先列「經阿姆斯特丹轉機」的班次，與行程轉機點一致。
-    </p>
+  <div class="leg"><span class="dot"></span><span class="flag">🇳🇴</span>挪威峽灣</div>
+
+  <div class="day">
+    <span class="num">8/31</span><h3>抵達奧斯陸（住 1 晚）</h3>
+    <div class="body">上午下船後輕鬆逛市區：歌劇院、Aker Brygge 海濱、卡爾約翰大道；體力許可可去 Vigeland 雕刻公園。建議住中央車站（Oslo S）周邊，隔天搭車免拖行李走遠。</div>
+    <span class="tag">🏨 <b>住宿</b> 奧斯陸 1 晚（中央車站旁）</span>
+  </div>
+  <div class="day">
+    <span class="num">9/1</span><h3>奧斯陸 → Flåm（景觀火車日）</h3>
+    <div class="body"><b>Oslo S 08:25</b> 搭卑爾根線（Bergensbanen, F4）到 <b>Myrdal 13:04</b>，沿途高山雪原；同站轉乘 <b>Flåm 高山鐵路（Flåmsbana, R45）13:24 → Flåm 14:22</b>，沿途看 Kjosfossen 瀑布。今天主要坐車看風景。<br><b>Flåmsbana 自由入座，坐左側（left）視野較好；</b>旺季在 Myrdal 早點上車搶左側靠窗。</div>
+    <span class="tag ok">🚆 <b>交通</b> ✅ 已訂 08:25→14:22（Vy app QR）</span>
+    <span class="tag ok">🎫 <b>訂位代碼</b> PHV-XRZ-ZTX</span>
+    <span class="tag ok">🏨 <b>住宿</b> ✅ Flåm Ferdaminne（已訂）</span>
+  </div>
+  <div class="day">
+    <span class="num">9/2</span><h3>Flåm 一日（觀景台 + 峽灣）</h3>
+    <div class="body">上午搭 Stegastein 觀景台小巴（約 1.5 小時、觀景台停留約 30 分鐘），居高俯瞰 Aurlandsfjord。下午自由安排：小鎮散步、峽灣咖啡、輕鬆小遊船或飯店休息。</div>
+    <span class="tag">🚐 <b>建議</b> 觀景台來回小巴最省力</span>
+  </div>
+  <div class="day">
+    <span class="num">9/3</span><h3>Flåm → 卑爾根（峽灣遊船穿越日）</h3>
+    <div class="body"><b>09:30 Flåm</b> 搭 Nærøyfjord 峽灣遊船（UNESCO 世界遺產，最精華窄峽灣）→ <b>11:30 Gudvangen</b>；碼頭旁 <b>11:40 搭巴士 → 12:45 Voss</b>（10 分鐘銜接為標準設計）；走到火車站約 5 分鐘，車站附近午餐（逾 1 小時緩衝）；<b>13:52 Voss 搭火車（F4）→ 15:00 卑爾根</b>。下午逛 Bryggen 彩色木屋海港與魚市場。</div>
+    <span class="tag ok">⛴ <b>交通</b> ✅ 已訂 遊船+巴士+火車（全段接妥）</span>
+    <span class="tag">🏨 <b>住宿</b> 卑爾根 1 晚（車站／Bryggen 附近）</span>
+  </div>
+  <div class="day">
+    <span class="num">9/4</span><h3>卑爾根整日 → 飛哥本哈根</h3>
+    <div class="body">上午 Bryggen 老城、Fløibanen 纜索鐵路上山看全景、魚市場午餐；體力好可加 Ulriken 纜車。傍晚搭機飛回哥本哈根（BGO→CPH 直飛約 1.5 小時）。之後再從哥本哈根飛回台北。</div>
+    <span class="tag">✈ <b>交通</b> BGO→CPH，再 CPH→TPE 回程</span>
+    <span class="tag">🏷 <b>回程</b> 華航折扣碼 26WTCCTW（限回台段）</span>
+  </div>
+
+  <!-- 住宿 -->
+  <div class="budget">
+    <h3>🏨 住宿一覽</h3>
     <table>
-      <tr><th>艙等</th><th>原價（EUR）</th><th class="r">85 折後（EUR）</th><th class="r">每人約（NT$）</th><th class="r">兩人約</th></tr>
-      <tr><td>經濟艙（選位）</td><td>719.84</td><td class="r">611.9</td><td class="r">22,400</td><td class="r">44,800</td></tr>
-      <tr><td>豪華經濟艙</td><td>1,288.22</td><td class="r">1,095.0</td><td class="r">40,100</td><td class="r">80,200</td></tr>
-      <tr><td>商務艙</td><td>2,326.62</td><td class="r">1,977.6</td><td class="r">72,400</td><td class="r">144,800</td></tr>
+      <tr><th>城市</th><th>旅館</th><th>日期</th><th>狀態</th><th>價格（3 人）</th><th>備註</th></tr>
+      <tr><td>奧斯陸</td><td>Comfort Hotel Grand Central</td><td>8/31（1 晚）</td><td class="wait">待訂</td><td>~NOK 3,844</td><td>中央車站旁；含早、可免費取消</td></tr>
+      <tr><td><b>Flåm</b></td><td><b>Flåm Ferdaminne</b></td><td>9/1–9/3（2 晚）</td><td class="ok">✅ 已訂</td><td>NOK 8,160</td><td>A-feltvegen 17｜+47 57 63 30 00</td></tr>
+      <tr><td>卑爾根</td><td>Grand Hotel Terminus（建議）</td><td>9/3（1 晚）</td><td class="wait">待訂</td><td>NOK 3,771</td><td>含早、可免費取消；Zander K／Thon Rosenkrantz 當晚皆售完</td></tr>
     </table>
-    <p style="margin:10px 0 0;font-size:13px;color:var(--muted);">
-      ・折扣替兩人省下約：經濟 NT$7,900、豪經 NT$14,100、商務 NT$25,500。<br>
-      ・以上僅回程；<b>去程（台北→歐洲）需另計、不適用此折扣</b>，價格與同艙等回程相近。<br>
-      ・最便宜回程經濟艙是經倫敦 BA 那班（€682.49 → 折後 €580 ≈ NT$21,200），但轉機點與行程不同，行李/轉機較不順。
-    </p>
   </div>
 
-  <!-- shared notes -->
-  <div class="note">
-    <h3>📌 規劃提醒</h3>
-    <ul>
-      <li><b>機票開法：</b>可請旅行社開「多點進出」機票，例如台北進、不同城市回，省去原路折返。長輩若想多點空間，可選經濟艙先付費選位，或升等豪華經濟艙。</li>
-      <li><b>住宿早訂：</b>峽灣區（弗洛姆、卑爾根）旅館少，9 月雖是肩季仍熱門，建議提前 3–4 個月訂。</li>
-      <li><b>步調：</b>每地都安排住同一間旅館減少搬行李；抵達日與長途移動日後留半天休息。</li>
-      <li><b>挪威縮影分段：</b>本行程在弗洛姆住 2 晚，不一天衝完，較從容。</li>
-      <li><b>天氣：</b>9 月北歐白天約 12–18°C，日夜溫差大，帶防風外套與好走的鞋；峽灣與山區偶有陣雨。</li>
-      <li><b>保險：</b>建議投保含醫療的旅平險，常用藥備足並隨身攜帶。</li>
-    </ul>
+  <!-- 交通訂票 -->
+  <div class="budget">
+    <h3>🎫 交通訂票狀態</h3>
+    <table>
+      <tr><th>日期</th><th>路段</th><th>班次／工具</th><th>狀態</th><th>3 人</th><th>備註</th></tr>
+      <tr><td>8/30→31</td><td>哥本哈根→奧斯陸（過夜船）</td><td>Go Nordic Cruiseline</td><td class="wait">待訂</td><td>內艙 ~€90 起</td><td>gonordiccruiseline.dk</td></tr>
+      <tr><td>9/1</td><td>奧斯陸→Myrdal（卑爾根線）</td><td>Vy F4 08:25→13:04</td><td class="ok">✅ 已訂</td><td rowspan="2">DKK 3,261.84<br>（含兩段）</td><td rowspan="2">Vy app QR｜訂位代碼 <b>PHV-XRZ-ZTX</b></td></tr>
+      <tr><td>9/1</td><td>Myrdal→Flåm（高山鐵路）</td><td>Flåmsbana R45 13:24→14:22</td><td class="ok">✅ 已訂</td></tr>
+      <tr><td>9/2</td><td>Stegastein 觀景台小巴</td><td>Norway's Best</td><td class="wait">待訂</td><td>~NOK 1,680</td><td>norwaysbest.com</td></tr>
+      <tr><td>9/3</td><td>Flåm→Gudvangen 峽灣遊船</td><td>The Fjords 09:30→11:30</td><td class="ok">✅ 已訂</td><td rowspan="2">DKK 1,747.05<br>（含巴士）</td><td rowspan="2">norwaysbest.com｜船↔巴士 10 分鐘標準銜接</td></tr>
+      <tr><td>9/3</td><td>Gudvangen→Voss 巴士</td><td>Vy VY456 11:40→12:45</td><td class="ok">✅ 已訂</td></tr>
+      <tr><td>9/3</td><td>Voss→卑爾根 火車</td><td>Vy F4 13:52→15:00</td><td class="ok">✅ 已訂</td><td>DKK 561.48</td><td>vy.no</td></tr>
+      <tr><td>9/4</td><td>卑爾根→哥本哈根 機票</td><td>SAS / Norwegian</td><td class="wait">待訂</td><td>SAS ~DKK 1,900</td><td>sas.com</td></tr>
+    </table>
   </div>
 
+  <!-- 提醒 -->
   <div class="note">
-    <h3>兩種方案怎麼選</h3>
+    <h3>📌 剩餘待訂（依優先順序）</h3>
     <ul>
-      <li><b>方案 A（約 13 天）：</b>時間較保守、把重點放在挪威峽灣與哥本哈根，行程最輕鬆。</li>
-      <li><b>方案 B（約 17 天）：</b>時間彈性、想一次玩夠，加上布達佩斯的溫泉與多瑙河；匈牙利物價低，多幾天但平均每日花費被拉低。</li>
+      <li><b>卑爾根住宿（Grand Hotel Terminus）</b>：首選兩家已售完，盡快鎖定。</li>
+      <li><b>過夜船艙房</b>：8/30 班有空房，但旺季艙房有限。</li>
+      <li><b>奧斯陸住宿</b>：Comfort Grand Central 可訂，但該區接近滿房，宜早訂。</li>
+      <li><b>Stegastein 觀景台小巴、回程機票</b>：空位較充足，可稍後訂。</li>
     </ul>
+    <p style="margin:8px 0 0;color:var(--fjord);"><b>✅ 已訂：</b>Flåm 住宿 2 晚、奧斯陸→Flåm 火車、峽灣遊船 + Gudvangen→Voss 巴士 + Voss→卑爾根 火車。</p>
+  </div>
+
+  <div class="note" style="border-left:5px solid var(--fjord);">
+    <h3 style="color:var(--fjord);">✅ 9/3 銜接已確認</h3>
+    <p style="margin:6px 0;">改訂較早的 <b>09:30 峽灣遊船</b>後，全段接妥、無長時間等待：09:30 Flåm 開 → 11:30 Gudvangen（碼頭旁 <b>11:40 巴士</b>，10 分鐘標準銜接）→ 12:45 Voss → 於車站附近午餐（逾 1 小時緩衝）→ <b>13:52 火車</b> → 15:00 抵卑爾根，下午即可開始市區觀光。</p>
+    <p style="margin:6px 0 0;">先前 12:00 遊船需等 17:15 巴士的 3 小時空檔問題已解除。</p>
   </div>
 
 </div>
 
 <footer>
-  行程僅供參考，價格與班次以訂購當下為準<br>
-  參考來源：Fjord Tours（挪威縮影）、VisitBergen、北歐旅遊季節指南
+  行程僅供參考，價格與班次以訂購當下為準｜更新：2026-07-06<br>
+  參考來源：Vy、Norway's Best、Go Nordic Cruiseline、Booking.com
 </footer>
-
-<script>
-  function show(p){
-    document.querySelectorAll('.plan').forEach(e=>e.classList.remove('active'));
-    document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
-    document.getElementById('plan-'+p).classList.add('active');
-    document.querySelector('.tab[data-plan="'+p+'"]').classList.add('active');
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-</script>
 </body>
 </html>
